@@ -2,14 +2,14 @@
 import Link from "next/link";
 
 const categories = [
-  "Graphics & Design",
-  "Programming & Tech",
-  "Digital Marketing",
-  "Video & Animation",
-  "Writing & Translation",
-  "Music & Audio",
-  "Business",
-  "AI Services",
+  { name: "Graphics & Design", slug: "graphics-design" },
+  { name: "Programming & Tech", slug: "programming-tech" },
+  { name: "Digital Marketing", slug: "digital-marketing" },
+  { name: "Video & Animation", slug: "video-animation" },
+  { name: "Writing & Translation", slug: "writing-translation" },
+  { name: "Music & Audio", slug: "music-audio" },
+  { name: "Business", slug: "business" },
+  { name: "AI Services", slug: "ai-services" },
 ];
 
 export default function CategoryList() {
@@ -23,11 +23,11 @@ export default function CategoryList() {
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {categories.map((category) => (
             <Link
-              key={category}
-              href="/jobs"
+              key={category.slug}
+              href={`/categories/${category.slug}`}
               className="rounded-xl border border-gray-200 p-6 font-medium text-gray-800 transition hover:border-green-500 hover:shadow-md"
             >
-              {category}
+              {category.name}
             </Link>
           ))}
         </div>

@@ -5,6 +5,7 @@ import JobSearch from "@/components/jobs/JobSearch";
 import JobFilter from "@/components/jobs/JobFilter";
 import JobList from "@/components/jobs/JobList";
 
+
 const sampleJobs = [
   {
     id: 1,
@@ -14,6 +15,7 @@ const sampleJobs = [
     reviewCount: 120,
     price: 50,
     image: "https://placehold.co/400x300",
+    category: "programming-tech",
   },
   {
     id: 2,
@@ -23,6 +25,7 @@ const sampleJobs = [
     reviewCount: 85,
     price: 30,
     image: "https://placehold.co/400x300",
+    category: "graphics-design",
   },
   {
     id: 3,
@@ -32,8 +35,10 @@ const sampleJobs = [
     reviewCount: 60,
     price: 100,
     image: "https://placehold.co/400x300",
+    category: "programming-tech",
   },
 ];
+
 
 export default function JobsPage() {
   const [keyword, setKeyword] = useState("");
@@ -43,20 +48,27 @@ export default function JobsPage() {
     maxPrice: "",
   });
 
-  const filteredJobs = sampleJobs
-    .filter((job) =>
-      job.title.toLowerCase().includes(keyword.toLowerCase())
-    )
-    .filter((job) =>
-      filters.maxPrice
-        ? job.price <= Number(filters.maxPrice)
-        : true
-    )
-    .sort((a, b) => {
-      if (filters.sortBy === "price-low") return a.price - b.price;
-      if (filters.sortBy === "price-high") return b.price - a.price;
-      return b.rating - a.rating;
-    });
+  
+const filteredJobs = sampleJobs
+  .filter((job) =>
+    job.title.toLowerCase().includes(keyword.toLowerCase())
+  )
+  .filter((job) =>
+    filters.category === "all"
+      ? true
+      : job.category === filters.category
+  )
+  .filter((job) =>
+    filters.maxPrice
+      ? job.price <= Number(filters.maxPrice)
+      : true
+  )
+  .sort((a, b) => {
+    if (filters.sortBy === "price-low") return a.price - b.price;
+    if (filters.sortBy === "price-high") return b.price - a.price;
+    return b.rating - a.rating;
+  });
+
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-10">

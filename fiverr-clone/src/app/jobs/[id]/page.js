@@ -2,17 +2,43 @@ import JobDetail from "@/components/jobs/JobDetail";
 import JobGallery from "@/components/jobs/JobGallery";
 import JobReview from "@/components/jobs/JobReview";
 
-const sampleJob = {
-  id: 1,
-  title: "I will create a professional website for your business",
-  sellerName: "John Smith",
-  rating: 4.9,
-  reviewCount: 120,
-  price: 50,
-  image: "https://placehold.co/800x600",
-  description:
-    "I will create a modern, responsive and professional website for your business. The website will work smoothly on desktop, tablet and mobile devices.",
-};
+
+const sampleJobs = [
+  {
+    id: "1",
+    title: "I will create a professional website for your business",
+    sellerName: "John Smith",
+    rating: 4.9,
+    reviewCount: 120,
+    price: 50,
+    image: "https://placehold.co/800x600",
+    description:
+      "I will create a modern, responsive and professional website for your business. The website will work smoothly on desktop, tablet and mobile devices.",
+  },
+  {
+    id: "2",
+    title: "I will design a modern and creative logo",
+    sellerName: "Anna Design",
+    rating: 4.8,
+    reviewCount: 85,
+    price: 30,
+    image: "https://placehold.co/800x600",
+    description:
+      "I will design a unique, memorable and professional logo that represents your brand identity.",
+  },
+  {
+    id: "3",
+    title: "I will develop a professional mobile application",
+    sellerName: "David Developer",
+    rating: 5,
+    reviewCount: 60,
+    price: 100,
+    image: "https://placehold.co/800x600",
+    description:
+      "I will develop a modern mobile application with a user-friendly interface and smooth performance.",
+  },
+];
+
 
 const sampleImages = [
   "https://placehold.co/800x600",
@@ -40,39 +66,19 @@ const sampleReviews = [
 export default async function JobDetailPage({ params }) {
   const { id } = await params;
 
-  const job = {
-    ...sampleJob,
-    id,
-  };
+  const job = sampleJobs.find(
+  (item) => item.id === id
+);
 
-  return (
-    <main className="min-h-screen bg-gray-50 px-6 py-10">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
-          <div className="space-y-8">
-            <JobDetail job={job} />
-
-            <JobGallery images={sampleImages} />
-
-            <JobReview reviews={sampleReviews} />
-          </div>
-
-          <aside className="h-fit rounded-xl border border-gray-200 bg-white p-6">
-            <p className="text-sm text-gray-500">Starting at</p>
-
-            <p className="mb-5 text-3xl font-bold text-green-600">
-              ${job.price}
-            </p>
-
-            <a
-              href={`/booking?jobId=${job.id}`}
-              className="block w-full rounded-lg bg-green-600 py-3 text-center font-semibold text-white transition hover:bg-green-700"
-            >
-              Continue to Booking
-            </a>
-          </aside>
-        </div>
+ return (
+  <main className="min-h-screen bg-gray-50 px-6 py-10">
+    <div className="mx-auto max-w-7xl">
+      <div className="space-y-8">
+        <JobDetail job={job} />
+        <JobGallery images={sampleImages} />
+        <JobReview reviews={sampleReviews} />
       </div>
-    </main>
-  );
+    </div>
+  </main>
+);
 }

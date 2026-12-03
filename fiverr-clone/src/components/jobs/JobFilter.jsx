@@ -5,7 +5,7 @@ import { useState } from "react";
 
 export default function JobFilter({ onFilterChange }) {
   const [category, setCategory] = useState("all");
-  const [sortBy, setSortBy] = useState("default");
+  const [sortBy, setSortBy] = useState("popular");
   const [maxPrice, setMaxPrice] = useState("");
 
   const handleFilterChange = (newFilters) => {
@@ -49,8 +49,6 @@ export default function JobFilter({ onFilterChange }) {
 
   return (
     <div className="flex flex-wrap items-center gap-4 rounded-lg border border-gray-200 bg-white p-4">
-
-      {/* Category Filter */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-gray-700">
           Category
@@ -62,15 +60,17 @@ export default function JobFilter({ onFilterChange }) {
           className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-green-600"
         >
           <option value="all">All Categories</option>
-          <option value="design">Graphics & Design</option>
-          <option value="programming">Programming & Tech</option>
-          <option value="marketing">Digital Marketing</option>
-          <option value="writing">Writing & Translation</option>
-          <option value="video">Video & Animation</option>
+          <option value="graphics-design">Graphics & Design</option>
+          <option value="programming-tech">Programming & Tech</option>
+          <option value="digital-marketing">Digital Marketing</option>
+          <option value="video-animation">Video & Animation</option>
+          <option value="writing-translation">Writing & Translation</option>
+          <option value="music-audio">Music & Audio</option>
+          <option value="business">Business</option>
+          <option value="ai-services">AI Services</option>
         </select>
       </div>
 
-      {/* Sort Filter */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-gray-700">
           Sort By
@@ -81,14 +81,12 @@ export default function JobFilter({ onFilterChange }) {
           onChange={handleSortChange}
           className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-green-600"
         >
-          <option value="default">Recommended</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="rating">Highest Rated</option>
+          <option value="popular">Recommended</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
         </select>
       </div>
 
-      {/* Maximum Price */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-gray-700">
           Maximum Price ($)
@@ -103,7 +101,6 @@ export default function JobFilter({ onFilterChange }) {
           className="w-36 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-green-600"
         />
       </div>
-
     </div>
   );
 }
