@@ -1,11 +1,8 @@
-
 export default function JobReview({ reviews = [] }) {
   if (reviews.length === 0) {
     return (
       <div className="mt-8 rounded-lg border border-gray-200 p-6">
-        <h2 className="text-xl font-bold text-gray-900">
-          Customer Reviews
-        </h2>
+        <h2 className="text-xl font-bold text-gray-900">Customer Reviews</h2>
 
         <p className="mt-4 text-sm text-gray-500">
           This service has no reviews yet.
@@ -45,11 +42,15 @@ export default function JobReview({ reviews = [] }) {
 
             {/* Rating */}
             <div className="mt-3 text-yellow-500">
-              {"★".repeat(
-                Math.min(5, Math.max(0, Number(review.rating) || 0))
-              )}
+              {Array.from(
+                {
+                  length: Math.min(5, Math.max(0, Number(review.rating) || 0)),
+                },
+                (_, index) => "★",
+              ).join("")}
+
               <span className="ml-2 text-sm font-semibold text-gray-700">
-                {review.rating ?? 0}/5
+                {Math.min(5, Math.max(0, Number(review.rating) || 0))}/5
               </span>
             </div>
 

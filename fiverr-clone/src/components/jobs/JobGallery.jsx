@@ -5,7 +5,8 @@ import { useState } from "react";
 
 export default function JobGallery({ images = [] }) {
   const [activeImage, setActiveImage] = useState(0);
-
+  const safeActiveImage =
+  activeImage < images.length ? activeImage : 0;
   if (images.length === 0) {
     return (
       <div className="flex h-80 items-center justify-center rounded-xl bg-gray-100">
@@ -22,8 +23,8 @@ export default function JobGallery({ images = [] }) {
       {/* Main Image */}
       <div className="h-80 overflow-hidden rounded-xl bg-gray-100">
         <img
-          src={images[activeImage]}
-          alt={`Service image ${activeImage + 1}`}
+          src={images[safeActiveImage]}
+          alt={`Service image ${safeActiveImage + 1}`}
           className="h-full w-full object-cover"
         />
       </div>
@@ -36,7 +37,7 @@ export default function JobGallery({ images = [] }) {
             type="button"
             onClick={() => setActiveImage(index)}
             className={`h-20 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition ${
-              activeImage === index
+              safeActiveImage === index
                 ? "border-green-600"
                 : "border-transparent"
             }`}

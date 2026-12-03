@@ -58,8 +58,8 @@ export default function JobCard({ job }) {
           </span>
 
           <p className="text-xl font-bold text-gray-900">
-            ${job?.price ?? 0}
-          </p>
+  {job?.price != null ? `$${job.price}` : "Contact for price"}
+</p>
         </div>
 
       </div>

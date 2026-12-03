@@ -91,8 +91,8 @@ export default function JobDetail({ job }) {
         </p>
 
         <p className="mt-1 text-3xl font-bold text-gray-900">
-          ${job.price ?? 0}
-        </p>
+  {job.price != null ? `$${job.price}` : "Contact for price"}
+</p>
 
         <Link
           href={`/booking?jobId=${job.id}`}
