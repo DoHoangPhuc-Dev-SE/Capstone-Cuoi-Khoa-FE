@@ -1,8 +1,8 @@
-
+import Sidebar from "@/components/layout/Sidebar";
 import ProfileHeader from "@/components/profile/ProfileHeader";
 import ProfileInfo from "@/components/profile/ProfileInfo";
 import ProfileDescription from "@/components/profile/ProfileDescription";
-import ProfileSkills from "@/components/profile/ProfileSkills";
+import ProfileSkill from "@/components/profile/ProfileSkill";
 import ProfilePortfolio from "@/components/profile/ProfilePortfolio";
 import ProfileReviews from "@/components/profile/ProfileReviews";
 
@@ -46,22 +46,24 @@ const MOCK_REVIEWS = [
 export default function ProfilePage() {
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10">
-      <div className="mx-auto max-w-5xl space-y-8">
-        <h1 className="text-3xl font-bold text-gray-900">
-          Hồ sơ cá nhân
-        </h1>
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 lg:flex-row lg:items-start">
+        <Sidebar />
 
-        <ProfileHeader user={MOCK_USER} />
+        <div className="flex-1 space-y-6">
+          <h1 className="text-3xl font-bold text-gray-900">Hồ sơ cá nhân</h1>
 
-        <ProfileInfo user={MOCK_USER} />
+          <ProfileHeader user={MOCK_USER} />
 
-        <ProfileDescription description={MOCK_USER.bio} />
+          <ProfileInfo user={MOCK_USER} />
 
-        <ProfileSkills skills={MOCK_USER.skill} />
+          <ProfileDescription description={MOCK_USER.bio} />
 
-        <ProfilePortfolio portfolio={MOCK_PORTFOLIO} />
+          <ProfileSkill skills={MOCK_USER.skill} />
 
-        <ProfileReviews reviews={MOCK_REVIEWS} />
+          <ProfilePortfolio portfolio={MOCK_PORTFOLIO} />
+
+          <ProfileReviews reviews={MOCK_REVIEWS} />
+        </div>
       </div>
     </main>
   );
