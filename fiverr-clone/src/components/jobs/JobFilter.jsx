@@ -1,6 +1,6 @@
-
 "use client";
-
+import { CATEGORIES } from "@/constants/categories";
+import { SORT_OPTIONS } from "@/constants/sortOptions";
 import { useState } from "react";
 
 export default function JobFilter({ onFilterChange }) {
@@ -50,9 +50,7 @@ export default function JobFilter({ onFilterChange }) {
   return (
     <div className="flex flex-wrap items-center gap-4 rounded-lg border border-gray-200 bg-white p-4">
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-semibold text-gray-700">
-          Category
-        </label>
+        <label className="text-sm font-semibold text-gray-700">Category</label>
 
         <select
           value={category}
@@ -60,30 +58,27 @@ export default function JobFilter({ onFilterChange }) {
           className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-green-600"
         >
           <option value="all">All Categories</option>
-          <option value="graphics-design">Graphics & Design</option>
-          <option value="programming-tech">Programming & Tech</option>
-          <option value="digital-marketing">Digital Marketing</option>
-          <option value="video-animation">Video & Animation</option>
-          <option value="writing-translation">Writing & Translation</option>
-          <option value="music-audio">Music & Audio</option>
-          <option value="business">Business</option>
-          <option value="ai-services">AI Services</option>
+          {CATEGORIES.map((category) => (
+            <option key={category.slug} value={category.slug}>
+              {category.name}
+            </option>
+          ))}
         </select>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-semibold text-gray-700">
-          Sort By
-        </label>
+        <label className="text-sm font-semibold text-gray-700">Sort By</label>
 
         <select
           value={sortBy}
           onChange={handleSortChange}
           className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-green-600"
         >
-          <option value="popular">Recommended</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
+          {SORT_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
         </select>
       </div>
 
