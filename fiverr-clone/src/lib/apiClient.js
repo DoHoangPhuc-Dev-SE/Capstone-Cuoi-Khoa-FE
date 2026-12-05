@@ -1,7 +1,7 @@
 import { getAccessToken } from "./authStorage";
 
 export const API_BASE_URL = "https://fiverrnew.cybersoft.edu.vn/api";
-export const CYBERSOFT_TOKEN = "YOUR_TOKEN_CYBERSOFT";
+export const CYBERSOFT_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5Mb3AiOiJCb290Y2FtcCA5NiIsIkhldEhhblN0cmluZyI6IjI2LzAzLzIwMjciLCJIZXRIYW5UaW1lIjoiMTgwNjAxOTIwMDAwMCIsIm5iZiI6MTc3OTM4MjgwMCwiZXhwIjoxODA2MTY2ODAwfQ.nyMeGjw2z9bs_PhOzMtX4Gvf6t_ykYuPM_BmB2uYAKU";
 
 export function buildHeaders(customHeaders = {}, customToken = "") {
   const headers = {
