@@ -1,17 +1,31 @@
+
 "use client";
-import { CATEGORIES } from "@/constants/categories";
+
+import { useEffect, useState } from "react";
+import { categoryService } from "@/services/categoryServices";
 import { SORT_OPTIONS } from "@/constants/sortOptions";
-import { useState } from "react";
 
 export default function JobFilter({ onFilterChange }) {
   const [category, setCategory] = useState("all");
+  const [categories, setCategories] = useState([]);
   const [sortBy, setSortBy] = useState("popular");
   const [maxPrice, setMaxPrice] = useState("");
 
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await categoryService.getAllCategories();
+        setCategories(response.data.content || []);
+      } catch (error) {
+        console.error("Lỗi lấy danh sách danh mục:", error);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+
   const handleFilterChange = (newFilters) => {
-    if (onFilterChange) {
-      onFilterChange(newFilters);
-    }
+    onFilterChange?.(newFilters);
   };
 
   const handleCategoryChange = (event) => {
@@ -50,7 +64,9 @@ export default function JobFilter({ onFilterChange }) {
   return (
     <div className="flex flex-wrap items-center gap-4 rounded-lg border border-gray-200 bg-white p-4">
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-semibold text-gray-700">Category</label>
+        <label className="text-sm font-semibold text-gray-700">
+          Category
+        </label>
 
         <select
           value={category}
@@ -58,16 +74,19 @@ export default function JobFilter({ onFilterChange }) {
           className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-green-600"
         >
           <option value="all">All Categories</option>
-          {CATEGORIES.map((category) => (
-            <option key={category.slug} value={category.slug}>
-              {category.name}
+
+          {categories.map((item) => (
+            <option key={item.id} value={String(item.id)}>
+              {item.tenLoaiCongViec}
             </option>
           ))}
         </select>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-semibold text-gray-700">Sort By</label>
+        <label className="text-sm font-semibold text-gray-700">
+          Sort By
+        </label>
 
         <select
           value={sortBy}

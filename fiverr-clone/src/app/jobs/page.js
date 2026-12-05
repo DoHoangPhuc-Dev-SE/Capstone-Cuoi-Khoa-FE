@@ -1,74 +1,112 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
 import JobSearch from "@/components/jobs/JobSearch";
 import JobFilter from "@/components/jobs/JobFilter";
 import JobList from "@/components/jobs/JobList";
 
-
-const sampleJobs = [
-  {
-    id: 1,
-    title: "I will create a professional website",
-    sellerName: "John Smith",
-    rating: 4.9,
-    reviewCount: 120,
-    price: 50,
-    image: "https://placehold.co/400x300",
-    category: "programming-tech",
-  },
-  {
-    id: 2,
-    title: "I will design a modern logo",
-    sellerName: "Anna Design",
-    rating: 4.8,
-    reviewCount: 85,
-    price: 30,
-    image: "https://placehold.co/400x300",
-    category: "graphics-design",
-  },
-  {
-    id: 3,
-    title: "I will develop a mobile application",
-    sellerName: "David Developer",
-    rating: 5,
-    reviewCount: 60,
-    price: 100,
-    image: "https://placehold.co/400x300",
-    category: "programming-tech",
-  },
-];
-
+import { jobService } from "@/services/jobService";
+import { categoryService } from "@/services/categoryServices";
 
 export default function JobsPage() {
+  const [jobs, setJobs] = useState([]);
   const [keyword, setKeyword] = useState("");
+
   const [filters, setFilters] = useState({
     category: "all",
     sortBy: "popular",
     maxPrice: "",
   });
 
-  
-const filteredJobs = sampleJobs
-  .filter((job) =>
-    job.title.toLowerCase().includes(keyword.toLowerCase())
-  )
-  .filter((job) =>
-    filters.category === "all"
-      ? true
-      : job.category === filters.category
-  )
-  .filter((job) =>
-    filters.maxPrice
-      ? job.price <= Number(filters.maxPrice)
-      : true
-  )
-  .sort((a, b) => {
-    if (filters.sortBy === "price-low") return a.price - b.price;
-    if (filters.sortBy === "price-high") return b.price - a.price;
-    return b.rating - a.rating;
-  });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
+  // Lấy danh sách công việc và danh mục từ API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const [jobsResponse, categoriesResponse] = await Promise.all([
+          jobService.getAllJobs(),
+          categoryService.getAllCategoryDetails(),
+        ]);
+
+        const apiJobs = jobsResponse.data.content || [];
+        const categoryGroups = categoriesResponse.data.content || [];
+
+        // Ánh xạ ID danh mục chi tiết sang ID danh mục lớn
+        const detailToMainCategory = new Map();
+
+        categoryGroups.forEach((group) => {
+          (group.dsChiTietLoai || []).forEach((detail) => {
+            const detailId = String(detail.id);
+
+            if (!detailToMainCategory.has(detailId)) {
+              detailToMainCategory.set(
+                detailId,
+                String(group.maLoaiCongviec)
+              );
+            }
+          });
+        });
+
+        // Chuyển dữ liệu API sang định dạng giao diện
+        const formattedJobs = apiJobs.map((job) => ({
+          id: job.id,
+          title: job.tenCongViec,
+          sellerName: `Freelancer #${job.nguoiTao}`,
+          rating: job.saoCongViec,
+          reviewCount: job.danhGia,
+          price: job.giaTien,
+          image: job.hinhAnh,
+          category:
+            detailToMainCategory.get(
+              String(job.maChiTietLoaiCongViec)
+            ) || "unknown",
+        }));
+
+        setJobs(formattedJobs);
+      } catch (err) {
+        console.error("Lỗi lấy dữ liệu:", err);
+        setError("Không thể tải danh sách công việc.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // Tìm kiếm, lọc và sắp xếp công việc
+  const filteredJobs = jobs
+    .filter((job) =>
+      job.title?.toLowerCase().includes(keyword.toLowerCase())
+    )
+    .filter((job) =>
+      filters.category === "all"
+        ? true
+        : job.category === filters.category
+    )
+    .filter((job) =>
+      filters.maxPrice
+        ? Number(job.price) <= Number(filters.maxPrice)
+        : true
+    )
+    .sort((a, b) => {
+      if (filters.sortBy === "price-low") {
+        return Number(a.price) - Number(b.price);
+      }
+
+      if (filters.sortBy === "price-high") {
+        return Number(b.price) - Number(a.price);
+      }
+
+      return Number(b.rating || 0) - Number(a.rating || 0);
+    });
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-10">
@@ -83,10 +121,21 @@ const filteredJobs = sampleJobs
 
         <div className="mb-8 grid gap-4 md:grid-cols-[2fr_1fr]">
           <JobSearch onSearch={setKeyword} />
+
           <JobFilter onFilterChange={setFilters} />
         </div>
 
-        <JobList jobs={filteredJobs} />
+        {loading ? (
+          <p className="py-10 text-center">
+            Đang tải công việc...
+          </p>
+        ) : error ? (
+          <p className="py-10 text-center text-red-500">
+            {error}
+          </p>
+        ) : (
+          <JobList jobs={filteredJobs} />
+        )}
       </div>
     </main>
   );
