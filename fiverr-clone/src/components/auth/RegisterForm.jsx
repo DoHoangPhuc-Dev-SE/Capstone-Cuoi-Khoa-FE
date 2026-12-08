@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { authService } from "@/services/authService";
 
 export default function RegisterForm() {
   const [formData, setFormData] = useState({
@@ -10,7 +11,14 @@ export default function RegisterForm() {
     email: "",
     password: "",
     confirmPassword: "",
+    phone: "",
+    birthday: "",
+    gender: "true",
   });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -21,15 +29,53 @@ export default function RegisterForm() {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
+    setError("");
+    setSuccess("");
+
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
+      setError("Mật khẩu xác nhận không khớp!");
       return;
     }
 
-    console.log("Registration data:", formData);
+    try {
+      setLoading(true);
+
+      const payload = {
+        id: 0,
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        phone: formData.phone,
+        birthday: formData.birthday,
+        gender: formData.gender === "true",
+        role: "USER",
+        skill: [],
+        certification: [],
+      };
+
+      await authService.signup(payload);
+
+      setSuccess("Đăng ký thành công! Bạn có thể đăng nhập ngay.");
+
+      setFormData({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+        phone: "",
+        birthday: "",
+        gender: "true",
+      });
+    } catch (err) {
+      setError(
+        err.message || "Đăng ký thất bại. Vui lòng thử lại."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -45,6 +91,18 @@ export default function RegisterForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
+        {error && (
+          <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            {error}
+          </p>
+        )}
+
+        {success && (
+          <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+            {success}
+          </p>
+        )}
+
         {/* Full Name */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
@@ -77,6 +135,56 @@ export default function RegisterForm() {
             required
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
           />
+        </div>
+
+        {/* Phone */}
+        <div>
+          <label className="mb-2 block text-sm font-semibold text-gray-700">
+            Phone
+          </label>
+
+          <input
+            type="tel"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            placeholder="Enter your phone number"
+            required
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
+          />
+        </div>
+
+        {/* Birthday */}
+        <div>
+          <label className="mb-2 block text-sm font-semibold text-gray-700">
+            Birthday
+          </label>
+
+          <input
+            type="date"
+            name="birthday"
+            value={formData.birthday}
+            onChange={handleChange}
+            required
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
+          />
+        </div>
+
+        {/* Gender */}
+        <div>
+          <label className="mb-2 block text-sm font-semibold text-gray-700">
+            Gender
+          </label>
+
+          <select
+            name="gender"
+            value={formData.gender}
+            onChange={handleChange}
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
+          >
+            <option value="true">Male</option>
+            <option value="false">Female</option>
+          </select>
         </div>
 
         {/* Password */}
@@ -117,9 +225,10 @@ export default function RegisterForm() {
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-green-600 py-3 font-semibold text-white transition hover:bg-green-700"
+          disabled={loading}
+          className="w-full rounded-lg bg-green-600 py-3 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Create Account
+          {loading ? "Creating Account..." : "Create Account"}
         </button>
       </form>
 

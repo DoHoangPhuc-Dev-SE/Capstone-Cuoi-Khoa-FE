@@ -64,7 +64,7 @@ export default async function JobDetailPage({ params }) {
           {job && (
             <>
               <JobGallery images={images} />
-              <JobReview reviews={reviews} />
+              <JobReview reviews={reviews} jobId={job.id}/>
             </>
           )}
         </div>
