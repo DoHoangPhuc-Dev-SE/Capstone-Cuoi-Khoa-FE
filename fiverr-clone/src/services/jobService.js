@@ -1,16 +1,11 @@
-
-import api from "./api";
+import { apiClient } from "@/lib/apiClient";
 
 export const jobService = {
-  // Lấy danh sách công việc
   getAllJobs(params = {}) {
-    return api.get("/api/cong-viec", {
-      params,
-    });
+    return apiClient.get("/cong-viec", params);
   },
 
-  // Lấy thông tin chi tiết công việc
   getJobDetail(id) {
-    return api.get(`/api/cong-viec/lay-cong-viec-chi-tiet/${id}`);
+    return apiClient.get(`/cong-viec/lay-cong-viec-chi-tiet/${id}`);
   },
 };

@@ -1,28 +1,22 @@
+import { apiClient } from "@/lib/apiClient";
 
-import axios from "axios";
-import { getAccessToken } from "@/lib/authStorage";
+function normalizeEndpoint(url = "") {
+  return url.startsWith("/api/") ? url.slice(4) : url;
+}
 
-const api = axios.create({
-  baseURL: "https://fiverrnew.cybersoft.edu.vn",
-  timeout: 15000,
-  headers: {
-    "Content-Type": "application/json",
-    tokenCybersoft: process.env.NEXT_PUBLIC_CYBERSOFT_TOKEN,
+const api = {
+  get(url, config = {}) {
+    return apiClient.get(normalizeEndpoint(url), config.params, config);
   },
-});
-
-// Tự động thêm JWT của người dùng vào mỗi request
-api.interceptors.request.use(
-  (config) => {
-    const token = getAccessToken();
-
-    if (token) {
-      config.headers.token = token;
-    }
-
-    return config;
+  post(url, body, config = {}) {
+    return apiClient.post(normalizeEndpoint(url), body, config);
   },
-  (error) => Promise.reject(error)
-);
+  put(url, body, config = {}) {
+    return apiClient.put(normalizeEndpoint(url), body, config);
+  },
+  delete(url, config = {}) {
+    return apiClient.delete(normalizeEndpoint(url), config);
+  },
+};
 
 export default api;

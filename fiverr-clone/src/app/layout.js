@@ -1,31 +1,24 @@
-
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import ReduxProvider from "@/components/providers/ReduxProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
 });
 
 export const metadata = {
-  title: "Fiverr Clone - Freelance Services Marketplace",
+  title: "Fiverr Clone | Freelance Services Marketplace",
   description:
-    "Discover freelance services, connect with talented freelancers, and bring your projects to life.",
+    "Nền tảng kết nối khách hàng và freelancer, xây dựng bằng Next.js, Redux Toolkit và Cybersoft Fiverr API.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="vi"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        {children}
+    <html lang="vi" className={inter.variable}>
+      <body className="min-h-screen bg-white font-sans text-gray-900 antialiased">
+        <ReduxProvider>{children}</ReduxProvider>
       </body>
     </html>
   );
