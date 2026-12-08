@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -22,12 +21,11 @@ export default function LoginForm() {
       setError("");
 
       await authService.login({
-        email,
+        email: email.trim(),
         password,
       });
 
       router.push("/");
-      router.refresh();
     } catch (err) {
       setError(err.message || "Đăng nhập thất bại.");
     } finally {

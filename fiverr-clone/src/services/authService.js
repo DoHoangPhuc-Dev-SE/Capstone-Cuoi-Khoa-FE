@@ -4,11 +4,18 @@ import { setAccessToken, setStoredUser, clearAuthStorage } from "@/lib/authStora
 export const authService = {
   async login(credentials) {
     const data = await apiClient.post("/auth/signin", credentials);
-    const token = data?.token || data?.accessToken;
-    const user = data?.user || data;
-    if (token) setAccessToken(token);
-    if (user) setStoredUser(user);
-    return data;
+
+    const token = data?.token || data?.accessToken || "";
+    const user = data?.user || (data && typeof data === "object" ? data : null);
+
+    if (token) {
+      setAccessToken(token);
+    }
+    if (user) {
+      setStoredUser(user);
+    }
+
+    return { token, user, raw: data };
   },
 
   async signup(payload) {
