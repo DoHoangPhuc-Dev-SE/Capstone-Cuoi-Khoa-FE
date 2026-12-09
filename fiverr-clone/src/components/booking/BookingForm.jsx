@@ -1,27 +1,43 @@
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { bookingService } from "@/services/bookingService";
 import { getStoredUser } from "@/lib/authStorage";
 
+function extractUser(rawUser) {
+  if (!rawUser || typeof rawUser !== "object") return null;
+  return rawUser.content?.user || rawUser.user || rawUser.content || rawUser;
+}
+
+function getTodayDateInput() {
+  return new Date().toISOString().split("T")[0];
+}
+
 export default function BookingForm({ job }) {
   const router = useRouter();
+  const redirectTimerRef = useRef(null);
 
   const [formData, setFormData] = useState({
     packageType: "basic",
-    requirements: "",
     deadline: "",
+    requirements: "",
   });
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleChange = (event) => {
     const { name, value } = event.target;
-
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -30,49 +46,50 @@ export default function BookingForm({ job }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setError("");
     setSuccess("");
 
-    const user = getStoredUser();
+    const user = extractUser(getStoredUser());
+    const userId = Number(user?.id ?? user?._id);
+    const jobId = Number(job?.id ?? job?._id);
 
-    if (!user) {
+    if (!user || !Number.isFinite(userId) || userId <= 0) {
       setError("Vui lòng đăng nhập trước khi đặt dịch vụ.");
       return;
     }
 
-    if (!job?.id || !user.id) {
-      setError("Không tìm thấy thông tin công việc hoặc tài khoản.");
-      console.error("Booking data:", { job, user });
+    if (!Number.isFinite(jobId) || jobId <= 0) {
+      setError("Không tìm thấy thông tin công việc hợp lệ.");
       return;
     }
 
-    const bookingData = {
+    if (!formData.deadline || !formData.requirements.trim()) {
+      setError("Vui lòng chọn ngày dự kiến và nhập yêu cầu công việc.");
+      return;
+    }
+
+    const bookingPayload = {
       id: 0,
-      maCongViec: Number(job.id),
-      maNguoiThue: Number(user.id),
+      maCongViec: jobId,
+      maNguoiThue: userId,
       ngayThue: new Date().toISOString(),
       hoanThanh: false,
     };
 
     try {
       setLoading(true);
+      await bookingService.createBooking(bookingPayload);
+      setSuccess("Đặt dịch vụ thành công! Đang chuyển sang đơn hàng...");
 
-      const response = await bookingService.createBooking(bookingData);
-
-      console.log("Booking response:", response);
-
-      setSuccess("Đặt dịch vụ thành công!");
-
-      setTimeout(() => {
+      redirectTimerRef.current = setTimeout(() => {
         router.push("/orders");
       }, 1000);
     } catch (err) {
-      console.error("Booking error:", err);
       setError(
-        err.data?.message ||
-        err.message ||
-        "Không thể đặt dịch vụ. Vui lòng thử lại."
+        err?.data?.message ||
+          err?.data?.content ||
+          err?.message ||
+          "Không thể đặt dịch vụ. Vui lòng thử lại."
       );
     } finally {
       setLoading(false);
@@ -90,12 +107,11 @@ export default function BookingForm({ job }) {
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Select Package
           </label>
-
           <select
             name="packageType"
             value={formData.packageType}
             onChange={handleChange}
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
           >
             <option value="basic">Basic Package</option>
             <option value="standard">Standard Package</option>
@@ -107,15 +123,14 @@ export default function BookingForm({ job }) {
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Expected Deadline
           </label>
-
           <input
             type="date"
             name="deadline"
             value={formData.deadline}
             onChange={handleChange}
-            min={new Date().toISOString().split("T")[0]}
+            min={getTodayDateInput()}
             required
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
           />
         </div>
 
@@ -123,7 +138,6 @@ export default function BookingForm({ job }) {
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Project Requirements
           </label>
-
           <textarea
             name="requirements"
             value={formData.requirements}
@@ -131,16 +145,13 @@ export default function BookingForm({ job }) {
             placeholder="Describe what you need from the freelancer..."
             rows={5}
             required
-            className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm"
+            className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-green-600"
           />
         </div>
 
-        {error && (
-          <p className="text-sm text-red-600">{error}</p>
-        )}
-
+        {error && <p className="text-sm font-medium text-red-600">{error}</p>}
         {success && (
-          <p className="text-sm text-green-600">{success}</p>
+          <p className="text-sm font-medium text-green-600">{success}</p>
         )}
 
         <button
