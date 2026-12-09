@@ -1,4 +1,3 @@
-
 import JobDetail from "@/components/jobs/JobDetail";
 import JobGallery from "@/components/jobs/JobGallery";
 import JobReview from "@/components/jobs/JobReview";
@@ -12,17 +11,21 @@ export default async function JobDetailPage({ params }) {
   let job = null;
   let reviews = [];
 
-  try {
-    // Gọi đồng thời API chi tiết công việc và bình luận
-    const [jobResponse, reviewResponse] = await Promise.all([
-      jobService.getJobDetail(id),
-      reviewService.getReviewsByJob(id),
-    ]);
+  // Tách riêng để API bình luận lỗi không làm sập cả trang chi tiết dịch vụ
+  const [jobResult, reviewResult] = await Promise.allSettled([
+    jobService.getJobDetail(id),
+    reviewService.getReviewsByJob(id),
+  ]);
 
-    // Lấy thông tin chi tiết công việc
-    const detailData = jobResponse?.[0];
+  if (jobResult.status === "fulfilled") {
+    const jobResponse = jobResult.value;
+    const detailData = Array.isArray(jobResponse)
+      ? jobResponse[0]
+      : jobResponse?.congViec
+        ? jobResponse
+        : null;
 
-    if (detailData) {
+    if (detailData?.congViec) {
       const apiJob = detailData.congViec;
 
       job = {
@@ -36,9 +39,17 @@ export default async function JobDetailPage({ params }) {
         description: apiJob.moTa,
       };
     }
+  } else {
+    console.error("Lỗi lấy chi tiết công việc:", jobResult.reason);
+  }
 
-    // Chuyển dữ liệu bình luận sang định dạng JobReview
-    const apiReviews = reviewResponse || [];
+  if (reviewResult.status === "fulfilled") {
+    const reviewResponse = reviewResult.value;
+    const apiReviews = Array.isArray(reviewResponse)
+      ? reviewResponse
+      : Array.isArray(reviewResponse?.content)
+        ? reviewResponse.content
+        : [];
 
     reviews = apiReviews.map((review) => ({
       id: review.id,
@@ -47,12 +58,10 @@ export default async function JobDetailPage({ params }) {
       rating: review.saoBinhLuan,
       comment: review.noiDung,
     }));
-
-  } catch (error) {
-    console.error("Lỗi lấy dữ liệu chi tiết công việc:", error);
+  } else {
+    console.warn("Không tải được bình luận:", reviewResult.reason);
   }
 
-  // Tạo danh sách ảnh cho JobGallery
   const images = job?.image ? [job.image] : [];
 
   return (
@@ -64,7 +73,7 @@ export default async function JobDetailPage({ params }) {
           {job && (
             <>
               <JobGallery images={images} />
-              <JobReview reviews={reviews} jobId={job.id}/>
+              <JobReview reviews={reviews} jobId={job.id} />
             </>
           )}
         </div>
