@@ -15,7 +15,7 @@ export default function JobFilter({ onFilterChange }) {
     const fetchCategories = async () => {
       try {
         const response = await categoryService.getAllCategories();
-        setCategories(response.data.content || []);
+        setCategories(response || []);
       } catch (error) {
         console.error("Lỗi lấy danh sách danh mục:", error);
       }

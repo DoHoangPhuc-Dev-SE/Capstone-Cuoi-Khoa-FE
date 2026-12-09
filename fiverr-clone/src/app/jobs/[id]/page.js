@@ -20,7 +20,7 @@ export default async function JobDetailPage({ params }) {
     ]);
 
     // Lấy thông tin chi tiết công việc
-    const detailData = jobResponse.data.content?.[0];
+    const detailData = jobResponse?.[0];
 
     if (detailData) {
       const apiJob = detailData.congViec;
@@ -38,7 +38,7 @@ export default async function JobDetailPage({ params }) {
     }
 
     // Chuyển dữ liệu bình luận sang định dạng JobReview
-    const apiReviews = reviewResponse.data.content || [];
+    const apiReviews = reviewResponse || [];
 
     reviews = apiReviews.map((review) => ({
       id: review.id,

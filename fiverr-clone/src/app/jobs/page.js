@@ -35,8 +35,8 @@ export default function JobsPage() {
           categoryService.getAllCategoryDetails(),
         ]);
 
-        const apiJobs = jobsResponse.data.content || [];
-        const categoryGroups = categoriesResponse.data.content || [];
+        const apiJobs = jobsResponse || [];
+        const categoryGroups = categoriesResponse || [];
 
         // Ánh xạ ID danh mục chi tiết sang ID danh mục lớn
         const detailToMainCategory = new Map();

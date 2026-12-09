@@ -1,6 +1,21 @@
 import { apiClient } from "@/lib/apiClient";
 import { setAccessToken, setStoredUser, clearAuthStorage } from "@/lib/authStorage";
 
+function normalizeStringArray(value) {
+  if (Array.isArray(value)) return value;
+
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      return value.trim() ? [value.trim()] : [];
+    }
+  }
+
+  return [];
+}
+
 export const authService = {
   async login(credentials) {
     const data = await apiClient.post("/auth/signin", credentials);
@@ -27,10 +42,20 @@ export const authService = {
   },
 
   async updateUserById(id, payload) {
-    const updated = await apiClient.put(`/users/${id}`, payload);
-    setStoredUser(updated);
-    return updated;
-  },
+  const normalizedPayload = {
+    ...payload,
+    skill: normalizeStringArray(payload.skill),
+    certification: normalizeStringArray(payload.certification),
+  };
+
+  const updated = await apiClient.put(
+    `/users/${id}`,
+    normalizedPayload
+  );
+
+  setStoredUser(updated);
+  return updated;
+},
 
   logout() {
     clearAuthStorage();
