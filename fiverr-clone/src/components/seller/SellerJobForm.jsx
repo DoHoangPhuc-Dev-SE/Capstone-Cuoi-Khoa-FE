@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -17,6 +18,7 @@ export default function SellerJobForm({
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errorMsg, setErrorMsg] = useState("");
 
+  // Nạp thông tin dịch vụ hiện tại vào form khi chỉnh sửa hoặc đặt lại form khi thêm mới.
   useEffect(() => {
     if (editingJob) {
       setFormData({
@@ -31,6 +33,7 @@ export default function SellerJobForm({
     }
   }, [editingJob]);
 
+  // Cập nhật giá trị của trường tương ứng khi người dùng thay đổi input.
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -42,6 +45,7 @@ export default function SellerJobForm({
     const numericPrice = Number(formData.price);
     const numericDays = Number(formData.deliveryDays);
 
+    // Kiểm tra tên dịch vụ, giá bán và thời gian giao hàng trước khi lưu.
     if (!trimmedTitle) {
       setErrorMsg("Vui lòng nhập tên dịch vụ.");
       return;
@@ -56,6 +60,8 @@ export default function SellerJobForm({
     }
 
     setErrorMsg("");
+
+    // Tạo dữ liệu dịch vụ theo cấu trúc mà hàm xử lý ở component cha cần.
     onSaveJob?.({
       id: editingJob?.id || `JOB-${Date.now()}`,
       title: trimmedTitle,

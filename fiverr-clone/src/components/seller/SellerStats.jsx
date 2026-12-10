@@ -1,8 +1,10 @@
 export default function SellerStats({ stats, loading }) {
+  // Hiển thị dấu ... trong khi dữ liệu thống kê đang được tải
   const renderValue = (val) => (loading ? "..." : val);
 
   return (
     <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Hiển thị các chỉ số về đơn hàng, thu nhập và hiệu suất người bán */}
       <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <p className="text-xs font-medium uppercase text-gray-500">
           Đơn hoàn thành

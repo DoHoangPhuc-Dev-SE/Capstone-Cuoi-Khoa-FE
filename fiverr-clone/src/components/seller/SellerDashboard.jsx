@@ -16,6 +16,7 @@ export default function SellerDashboard({
   orders,
 }) {
   const displayName = stats?.sellerName || "Đỗ Hoàng Phúc";
+  // Lấy chữ cái đầu tiên của tên người bán để làm ảnh đại diện thay thế
   const avatarLetter = displayName.trim().charAt(0).toUpperCase() || "P";
 
   return (
@@ -53,7 +54,7 @@ export default function SellerDashboard({
           </div>
         </div>
       </div>
-
+      {/* Tổng hợp thống kê, quản lý dịch vụ và theo dõi đơn hàng của người bán. */}
       <SellerStats stats={stats} loading={loading} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
