@@ -8,6 +8,7 @@ export default function ProfileReviews({ reviews = [] }) {
       {reviews.length > 0 ? (
         <div className="space-y-4">
           {reviews.map((review) => {
+            // Chuyển điểm đánh giá thành số và giới hạn trong khoảng từ 0 đến 5
             const stars = Math.max(0, Math.min(5, Number(review.rating) || 0));
 
             return (

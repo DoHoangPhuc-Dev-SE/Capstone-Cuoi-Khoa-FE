@@ -2,6 +2,7 @@ import Link from "next/link";
 import OrderStatus from "./OrderStatus";
 
 export default function OrderCard({ order }) {
+  // Không hiển thị thẻ nếu không có dữ liệu đơn hàng
   if (!order) return null;
 
   return (

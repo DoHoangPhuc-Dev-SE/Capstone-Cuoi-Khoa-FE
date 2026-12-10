@@ -18,6 +18,7 @@ export default function JobList({ jobs = [] }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* Hiển thị mỗi dịch vụ bằng component JobCard tương ứng. */}
       {jobs.map((job) => (
         <JobCard key={job.id} job={job} />
       ))}

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -12,6 +13,7 @@ export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
+    // Kiểm tra trạng thái đăng nhập và cập nhật thông tin người dùng khi đường dẫn thay đổi.
     const token = getAccessToken();
     const storedUser = getStoredUser();
     const loggedIn = Boolean(token || storedUser);
@@ -20,6 +22,7 @@ export default function Header() {
   }, [pathname]);
 
   const handleLogout = () => {
+    // Xóa thông tin đăng nhập, cập nhật giao diện và chuyển về trang đăng nhập.
     clearAuthStorage();
     setIsLoggedIn(false);
     setUser(null);

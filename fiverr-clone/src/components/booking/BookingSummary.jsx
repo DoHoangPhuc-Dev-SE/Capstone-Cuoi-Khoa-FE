@@ -1,4 +1,5 @@
 export default function BookingSummary({ job, packageType }) {
+  // Ánh xạ mã gói dịch vụ sang tên hiển thị tương ứng
   const packageNames = {
     basic: "Basic Package",
     standard: "Standard Package",

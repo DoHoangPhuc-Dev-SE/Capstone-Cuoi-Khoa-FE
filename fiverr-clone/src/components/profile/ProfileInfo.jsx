@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,6 +8,7 @@ export default function ProfileInfo({ user, onSave, saving = false }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
 
+  // Đồng bộ thông tin cá nhân vào form khi dữ liệu người dùng thay đổi.
   useEffect(() => {
     setName(user?.name || "");
     setPhone(user?.phone || "");
@@ -21,6 +23,8 @@ export default function ProfileInfo({ user, onSave, saving = false }) {
   async function handleSubmit(e) {
     e.preventDefault();
     if (!onSave) return;
+
+    // Gửi họ tên và số điện thoại đã loại bỏ khoảng trắng thừa để lưu.
     const ok = await onSave({ name: name.trim(), phone: phone.trim() });
     if (ok) {
       setIsEditing(false);

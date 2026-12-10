@@ -1,4 +1,5 @@
 const STATUS_CONFIG = {
+  // Ánh xạ mã trạng thái đơn hàng sang tên hiển thị và màu sắc tương ứng
   IN_PROGRESS: {
     label: "Đang làm",
     className: "bg-blue-100 text-blue-700",

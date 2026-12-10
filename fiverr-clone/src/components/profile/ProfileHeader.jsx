@@ -1,5 +1,6 @@
 export default function ProfileHeader({ user }) {
   const displayName = user?.name || "Người dùng";
+  // Lấy chữ cái đầu tiên của tên để làm ảnh đại diện thay thế
   const avatarLetter = displayName.trim().charAt(0).toUpperCase() || "U";
 
   return (

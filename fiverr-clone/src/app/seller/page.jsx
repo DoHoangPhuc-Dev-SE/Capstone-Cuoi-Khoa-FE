@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -17,6 +18,7 @@ const FALLBACK_STATS = {
   responseNote: 'Thời gian phản hồi trung bình: Dưới 1 giờ.',
 };
 
+// Tạo headers xác thực cho API, kết hợp token Cybersoft và token đăng nhập của người dùng.
 function buildAuthHeaders() {
   const headers = {
     tokenCybersoft: CYBERSOFT_TOKEN,
@@ -32,6 +34,7 @@ function buildAuthHeaders() {
   return headers;
 }
 
+// Tính số đơn hàng đã hoàn thành từ dữ liệu API, giữ nguyên dữ liệu hiện tại nếu không có danh sách đơn hàng.
 function mapSellerStatsFromOrders(ordersData, currentStats) {
   if (!Array.isArray(ordersData) || ordersData.length === 0) {
     return currentStats;
@@ -59,6 +62,7 @@ export default function SellerDashboard() {
     async function fetchSellerDashboardData() {
       setLoading(true);
       try {
+        // Gọi API lấy danh sách công việc đã thuê để cập nhật thống kê người bán.
         const headers = buildAuthHeaders();
         const response = await fetch(`${API_BASE_URL}/thue-cong-viec`, {
           method: 'GET',
@@ -77,6 +81,7 @@ export default function SellerDashboard() {
           setUsingFallback(false);
         }
       } catch {
+        // Sử dụng dữ liệu mẫu nếu API gặp lỗi hoặc không thể lấy dữ liệu.
         if (isMounted) {
           setStats(FALLBACK_STATS);
           setUsingFallback(true);
@@ -90,6 +95,7 @@ export default function SellerDashboard() {
 
     fetchSellerDashboardData();
 
+    // Ngăn cập nhật state sau khi component đã bị unmount.
     return () => {
       isMounted = false;
     };

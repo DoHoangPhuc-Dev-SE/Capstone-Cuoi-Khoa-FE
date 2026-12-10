@@ -1,8 +1,10 @@
+
 import Link from "next/link";
 import OrderCard from "./OrderCard";
 import OrderStatus from "./OrderStatus";
 
 export default function OrderList({ orders = [] }) {
+  // Hiển thị thông báo khi danh sách đơn hàng không hợp lệ hoặc rỗng.
   if (!Array.isArray(orders) || orders.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
@@ -18,12 +20,14 @@ export default function OrderList({ orders = [] }) {
 
   return (
     <>
+      {/* Hiển thị đơn hàng dạng thẻ trên thiết bị di động. */}
       <div className="grid grid-cols-1 gap-4 md:hidden">
         {orders.map((order) => (
           <OrderCard key={order.id} order={order} />
         ))}
       </div>
 
+      {/* Hiển thị đơn hàng dạng bảng trên màn hình từ kích thước md trở lên. */}
       <div className="hidden overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm md:block">
         <table className="w-full text-left">
           <thead>

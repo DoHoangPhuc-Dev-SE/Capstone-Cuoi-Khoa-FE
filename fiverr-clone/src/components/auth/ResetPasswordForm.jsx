@@ -11,6 +11,7 @@ export default function ResetPasswordForm() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
+    // Kiểm tra mật khẩu mới và mật khẩu xác nhận trước khi tiếp tục.
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
       return;
@@ -32,7 +33,6 @@ export default function ResetPasswordForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {/* New Password */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             New Password
@@ -49,7 +49,6 @@ export default function ResetPasswordForm() {
           />
         </div>
 
-        {/* Confirm Password */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Confirm New Password

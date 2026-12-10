@@ -10,6 +10,7 @@ export default function TestApiPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Gọi API lấy danh sách công việc khi trang được tải.
     jobService
       .getAllJobs()
       .then((response) => {
@@ -17,6 +18,8 @@ export default function TestApiPage() {
       })
       .catch((err) => {
         console.error("API Error:", err);
+
+        // Ưu tiên lấy thông báo lỗi từ API, nếu không có thì dùng lỗi mặc định.
         setError(
           err.response?.data?.message ||
           err.message ||

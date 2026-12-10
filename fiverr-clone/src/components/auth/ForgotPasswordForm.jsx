@@ -9,7 +9,7 @@ export default function ForgotPasswordForm() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-
+    // Xử lý email yêu cầu khôi phục mật khẩu (hiện tại mới ghi nhận để kiểm tra)
     console.log("Password recovery email:", email);
   };
 

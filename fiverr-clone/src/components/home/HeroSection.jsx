@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -9,6 +10,7 @@ export default function HeroSection() {
   const [userName, setUserName] = useState("");
 
   useEffect(() => {
+    // Lấy thông tin đăng nhập đã lưu để xác định trạng thái người dùng.
     const token = getAccessToken();
     const storedUser = getStoredUser();
     const currentUser = storedUser?.user || storedUser || null;
@@ -18,6 +20,7 @@ export default function HeroSection() {
   }, []);
 
   function handleLogout() {
+    // Xóa thông tin đăng nhập và cập nhật giao diện sau khi đăng xuất.
     clearAuthStorage();
     setIsLoggedIn(false);
     setUserName("");

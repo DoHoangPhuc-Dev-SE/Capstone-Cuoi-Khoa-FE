@@ -1,4 +1,5 @@
 
+// Danh sách các dịch vụ phổ biến được hiển thị trên trang chủ.
 const popularServices = [
   {
     id: 1,
@@ -35,6 +36,7 @@ export default function PopularService() {
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Hiển thị từng dịch vụ phổ biến dưới dạng thẻ thông tin. */}
           {popularServices.map((service) => (
             <div
               key={service.id}

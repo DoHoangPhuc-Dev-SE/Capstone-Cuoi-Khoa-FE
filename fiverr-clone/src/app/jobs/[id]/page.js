@@ -28,7 +28,7 @@ export default function JobDetailPage() {
         setLoading(true);
         setJob(null);
         setReviews([]);
-
+        // Tải thông tin dịch vụ và đánh giá song song, tránh để một API lỗi ảnh hưởng đến API còn lại
         const [jobResult, reviewResult] = await Promise.allSettled([
           jobService.getJobDetail(id),
           reviewService.getReviewsByJob(id),
@@ -38,6 +38,7 @@ export default function JobDetailPage() {
 
         if (jobResult.status === "fulfilled") {
           const jobResponse = jobResult.value;
+          // Chuẩn hóa các dạng dữ liệu trả về từ API trước khi lấy thông tin dịch vụ
           const detailData = Array.isArray(jobResponse)
             ? jobResponse[0]
             : jobResponse?.congViec
@@ -46,7 +47,7 @@ export default function JobDetailPage() {
 
           if (detailData?.congViec) {
             const apiJob = detailData.congViec;
-
+            // Chuyển dữ liệu API sang cấu trúc thống nhất cho các component giao diện
             setJob({
               id: apiJob.id,
               title: apiJob.tenCongViec,
@@ -92,7 +93,7 @@ export default function JobDetailPage() {
     };
 
     fetchJobDetail();
-
+    // Ngăn cập nhật state nếu component đã bị unmount trong lúc chờ API
     return () => {
       isMounted = false;
     };

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -5,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { bookingService } from "@/services/bookingService";
 import { getStoredUser } from "@/lib/authStorage";
 
+// Chuẩn hóa dữ liệu người dùng từ các cấu trúc response khác nhau.
 function extractUser(rawUser) {
   if (!rawUser || typeof rawUser !== "object") return null;
   return rawUser.content?.user || rawUser.user || rawUser.content || rawUser;
@@ -29,6 +31,7 @@ export default function BookingForm({ job }) {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
+    // Xóa bộ hẹn giờ chuyển trang nếu component bị unmount.
     return () => {
       if (redirectTimerRef.current) {
         clearTimeout(redirectTimerRef.current);
@@ -49,10 +52,12 @@ export default function BookingForm({ job }) {
     setError("");
     setSuccess("");
 
+    // Lấy thông tin người dùng đã đăng nhập và xác định ID công việc.
     const user = extractUser(getStoredUser());
     const userId = Number(user?.id ?? user?._id);
     const jobId = Number(job?.id ?? job?._id);
 
+    // Kiểm tra người dùng đã đăng nhập và có ID hợp lệ.
     if (!user || !Number.isFinite(userId) || userId <= 0) {
       setError("Vui lòng đăng nhập trước khi đặt dịch vụ.");
       return;
@@ -68,6 +73,7 @@ export default function BookingForm({ job }) {
       return;
     }
 
+    // Chuẩn bị dữ liệu đặt dịch vụ theo cấu trúc API yêu cầu.
     const bookingPayload = {
       id: 0,
       maCongViec: jobId,
@@ -81,6 +87,7 @@ export default function BookingForm({ job }) {
       await bookingService.createBooking(bookingPayload);
       setSuccess("Đặt dịch vụ thành công! Đang chuyển sang đơn hàng...");
 
+      // Chờ hiển thị thông báo thành công rồi chuyển sang trang đơn hàng.
       redirectTimerRef.current = setTimeout(() => {
         router.push("/orders");
       }, 1000);

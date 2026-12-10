@@ -20,6 +20,7 @@ export default function RegisterForm() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  // Cập nhật giá trị của trường tương ứng trong form mà không làm mất dữ liệu các trường khác.
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -35,6 +36,7 @@ export default function RegisterForm() {
     setError("");
     setSuccess("");
 
+    // Kiểm tra mật khẩu và mật khẩu xác nhận trước khi gửi yêu cầu đăng ký.
     if (formData.password !== formData.confirmPassword) {
       setError("Mật khẩu xác nhận không khớp!");
       return;
@@ -43,6 +45,7 @@ export default function RegisterForm() {
     try {
       setLoading(true);
 
+      // Chuẩn bị dữ liệu đăng ký theo cấu trúc mà API yêu cầu.
       const payload = {
         id: 0,
         name: formData.name,
@@ -74,6 +77,7 @@ export default function RegisterForm() {
         err.message || "Đăng ký thất bại. Vui lòng thử lại."
       );
     } finally {
+      // Kết thúc trạng thái loading dù yêu cầu đăng ký thành công hay thất bại.
       setLoading(false);
     }
   };
@@ -103,7 +107,6 @@ export default function RegisterForm() {
           </p>
         )}
 
-        {/* Full Name */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Full Name
@@ -120,7 +123,6 @@ export default function RegisterForm() {
           />
         </div>
 
-        {/* Email */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Email
@@ -137,7 +139,6 @@ export default function RegisterForm() {
           />
         </div>
 
-        {/* Phone */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Phone
@@ -154,7 +155,6 @@ export default function RegisterForm() {
           />
         </div>
 
-        {/* Birthday */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Birthday
@@ -170,7 +170,6 @@ export default function RegisterForm() {
           />
         </div>
 
-        {/* Gender */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Gender
@@ -187,7 +186,6 @@ export default function RegisterForm() {
           </select>
         </div>
 
-        {/* Password */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Password
@@ -205,7 +203,6 @@ export default function RegisterForm() {
           />
         </div>
 
-        {/* Confirm Password */}
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
             Confirm Password

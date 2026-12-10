@@ -4,6 +4,7 @@ export default function ProfilePortfolio({ portfolio = [] }) {
       <h3 className="mb-4 text-lg font-bold text-gray-900">Dự án đã thực hiện</h3>
 
       {portfolio.length > 0 ? (
+        // Hiển thị từng dự án trong danh sách portfolio
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {portfolio.map((item) => (
             <div

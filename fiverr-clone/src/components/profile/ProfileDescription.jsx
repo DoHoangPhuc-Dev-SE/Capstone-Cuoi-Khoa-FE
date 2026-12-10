@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,11 +7,13 @@ export default function ProfileDescription({ description, onSave, saving = false
   const [isEditing, setIsEditing] = useState(false);
   const [text, setText] = useState("");
 
+  // Đồng bộ nội dung chỉnh sửa khi dữ liệu giới thiệu từ component cha thay đổi.
   useEffect(() => {
     setText(description || "");
   }, [description]);
 
   function handleCancel() {
+    // Khôi phục nội dung ban đầu khi người dùng hủy chỉnh sửa.
     setText(description || "");
     setIsEditing(false);
   }
@@ -18,6 +21,8 @@ export default function ProfileDescription({ description, onSave, saving = false
   async function handleSubmit(e) {
     e.preventDefault();
     if (!onSave) return;
+
+    // Gửi nội dung đã loại bỏ khoảng trắng thừa ở hai đầu để lưu.
     const ok = await onSave(text.trim());
     if (ok) {
       setIsEditing(false);

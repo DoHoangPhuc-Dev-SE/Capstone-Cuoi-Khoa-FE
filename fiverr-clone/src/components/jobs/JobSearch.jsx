@@ -9,6 +9,7 @@ export default function JobSearch({ onSearch }) {
   const handleSubmit = (event) => {
     event.preventDefault();
 
+    // Gửi từ khóa đã loại bỏ khoảng trắng thừa lên component cha.
     if (onSearch) {
       onSearch(keyword.trim());
     }

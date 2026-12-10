@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -11,6 +12,7 @@ const STATUS_LABELS = {
   COMPLETED: "Hoàn thành",
 };
 
+// Chuẩn hóa dữ liệu người dùng từ các cấu trúc trả về khác nhau.
 function extractUser(rawUser) {
   if (!rawUser || typeof rawUser !== "object") return null;
   return rawUser.content?.user || rawUser.user || rawUser.content || rawUser;
@@ -60,9 +62,12 @@ export default function OrderDetailPage() {
       setError("");
       setActionMessage("");
       await orderService.completeOrder(order.id);
+
+      // Cập nhật giao diện ngay sau khi API xác nhận hoàn thành đơn hàng.
       setOrder((prev) =>
         prev ? { ...prev, status: "COMPLETED", hoanThanh: true } : prev
       );
+
       setActionMessage("Đã cập nhật trạng thái đơn hàng thành Hoàn thành.");
     } catch (err) {
       setError(

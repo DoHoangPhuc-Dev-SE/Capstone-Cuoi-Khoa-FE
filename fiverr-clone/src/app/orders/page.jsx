@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -16,6 +17,7 @@ const STATUS_STYLES = {
   COMPLETED: "bg-green-100 text-green-700",
 };
 
+// Chuẩn hóa dữ liệu người dùng từ các cấu trúc lưu trữ khác nhau.
 function extractUser(rawUser) {
   if (!rawUser || typeof rawUser !== "object") return null;
   return rawUser.content?.user || rawUser.user || rawUser.content || rawUser;
@@ -33,6 +35,7 @@ export default function OrdersPage() {
     const user = extractUser(getStoredUser());
     const userId = Number(user?.id ?? user?._id);
 
+    // Kiểm tra thông tin đăng nhập trước khi gọi API lấy đơn hàng.
     if (!user || !Number.isFinite(userId) || userId <= 0) {
       setIsUnauthenticated(true);
       setOrders([]);
@@ -67,6 +70,8 @@ export default function OrdersPage() {
       setCompletingId(orderId);
       setError("");
       await orderService.completeOrder(orderId);
+
+      // Cập nhật trạng thái đơn hàng trong danh sách sau khi API thành công.
       setOrders((prev) =>
         prev.map((item) =>
           item.id === orderId
@@ -86,6 +91,7 @@ export default function OrdersPage() {
     }
   };
 
+  // Lọc đơn hàng theo trạng thái đã chọn và chỉ tính toán lại khi dữ liệu thay đổi.
   const filteredOrders = useMemo(() => {
     if (selectedStatus === "ALL") return orders;
     return orders.filter((order) => order.status === selectedStatus);

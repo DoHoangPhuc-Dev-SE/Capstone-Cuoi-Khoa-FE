@@ -1,7 +1,6 @@
+
 import { CATEGORIES } from "@/constants/categories";
 import Link from "next/link";
-
-
 
 export default function CategoryList() {
   return (
@@ -12,6 +11,7 @@ export default function CategoryList() {
         </h2>
 
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {/* Hiển thị danh sách danh mục và liên kết đến trang tương ứng. */}
           {CATEGORIES.map((category) => (
             <Link
               key={category.slug}

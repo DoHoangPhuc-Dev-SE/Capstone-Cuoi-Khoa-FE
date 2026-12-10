@@ -1,4 +1,5 @@
 
+// Danh sách các công ty được giới thiệu là đối tác tin cậy.
 const companies = [
   "Google",
   "Meta",
@@ -16,6 +17,7 @@ export default function TrustedCompanies() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-10">
+          {/* Hiển thị tên các công ty trong danh sách. */}
           {companies.map((company) => (
             <span
               key={company}

@@ -12,6 +12,7 @@ export default function JobFilter({ onFilterChange }) {
   const [maxPrice, setMaxPrice] = useState("");
 
   useEffect(() => {
+    // Lấy danh sách danh mục công việc từ API khi component được tải.
     const fetchCategories = async () => {
       try {
         const response = await categoryService.getAllCategories();
@@ -24,6 +25,7 @@ export default function JobFilter({ onFilterChange }) {
     fetchCategories();
   }, []);
 
+  // Gửi các điều kiện lọc hiện tại lên component cha.
   const handleFilterChange = (newFilters) => {
     onFilterChange?.(newFilters);
   };

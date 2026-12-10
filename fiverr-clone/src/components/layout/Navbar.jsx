@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 
+// Danh sách danh mục dịch vụ hiển thị trên thanh điều hướng.
 const categories = [
   "Graphics & Design",
   "Programming & Tech",

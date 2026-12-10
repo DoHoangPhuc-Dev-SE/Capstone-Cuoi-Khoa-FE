@@ -1,7 +1,9 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 
+// Chuẩn hóa danh sách kỹ năng từ mảng hoặc chuỗi phân cách bằng dấu phẩy.
 function normalizeSkills(skills) {
   if (Array.isArray(skills)) {
     return skills.filter(Boolean);
@@ -22,6 +24,7 @@ export default function ProfileSkill({ skills = [], onSave, saving = false }) {
 
   const normalizedList = normalizeSkills(skills);
 
+  // Đồng bộ danh sách kỹ năng tạm thời khi dữ liệu từ component cha thay đổi.
   useEffect(() => {
     setDraftSkills(normalizeSkills(skills));
   }, [skills]);
@@ -29,7 +32,10 @@ export default function ProfileSkill({ skills = [], onSave, saving = false }) {
   function handleAddSkill(e) {
     e.preventDefault();
     const trimmed = skillInput.trim();
+
+    // Không thêm kỹ năng rỗng hoặc đã tồn tại trong danh sách.
     if (!trimmed || draftSkills.includes(trimmed)) return;
+
     setDraftSkills((prev) => [...prev, trimmed]);
     setSkillInput("");
   }
@@ -40,6 +46,8 @@ export default function ProfileSkill({ skills = [], onSave, saving = false }) {
 
   async function handleSaveSkills() {
     if (!onSave) return;
+
+    // Gửi toàn bộ danh sách kỹ năng sau khi chỉnh sửa để lưu.
     const ok = await onSave(draftSkills);
     if (ok) {
       setIsEditing(false);

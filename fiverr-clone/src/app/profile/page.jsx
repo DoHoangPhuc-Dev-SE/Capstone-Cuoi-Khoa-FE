@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -14,6 +15,7 @@ import { authService } from "@/services/authService";
 import { getAccessToken, getStoredUser } from "@/lib/authStorage";
 import { setCredentials } from "@/redux/slices";
 
+// Chuẩn hóa dữ liệu user, hỗ trợ cả trường hợp API trả về object lồng trong thuộc tính user.
 function resolveUser(rawUser) {
   if (!rawUser || typeof rawUser !== "object") return null;
   return rawUser.user || rawUser;
@@ -38,6 +40,7 @@ export default function ProfilePage() {
       const stored = resolveUser(getStoredUser());
       const userId = stored?.id || stored?._id;
 
+      // Nếu không có thông tin đăng nhập thì không thể tải hồ sơ.
       if (!token && !userId) {
         if (active) {
           setProfile(null);
@@ -46,6 +49,7 @@ export default function ProfilePage() {
         return;
       }
 
+      // Hiển thị dữ liệu đã lưu trước trong khi chờ lấy thông tin mới từ API.
       if (stored && active) {
         setProfile(stored);
       }
@@ -72,6 +76,7 @@ export default function ProfilePage() {
 
     loadProfile();
 
+    // Ngăn cập nhật state nếu component đã bị unmount.
     return () => {
       active = false;
     };
@@ -89,11 +94,13 @@ export default function ProfilePage() {
     setStatusMessage("");
 
     try {
+      // Kết hợp thông tin hiện tại với các trường vừa được chỉnh sửa.
       const nextPayload = { ...profile, ...patchData };
       const updatedRaw = await authService.updateUserById(userId, nextPayload);
       const updatedUser = resolveUser(updatedRaw) || nextPayload;
       const mergedUser = { ...nextPayload, ...updatedUser };
 
+      // Cập nhật hồ sơ trên giao diện và đồng bộ lại thông tin đăng nhập trong Redux.
       setProfile(mergedUser);
       dispatch(setCredentials({ user: mergedUser, token: getAccessToken() }));
       setStatusMessage("Cập nhật hồ sơ thành công.");

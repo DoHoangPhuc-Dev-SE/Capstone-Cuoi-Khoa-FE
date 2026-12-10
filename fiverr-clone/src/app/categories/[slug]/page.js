@@ -33,7 +33,7 @@ const categories = {
     description: "Explore services powered by artificial intelligence.",
   },
 };
-
+// Danh sách dịch vụ mẫu theo từng danh mục
 const sampleJobs = [
   {
     id: 1,
@@ -97,7 +97,7 @@ export default async function CategoryPage({ params }) {
   const { slug } = await params;
 
   const category = categories[slug];
-
+// Kiểm tra danh mục có tồn tại hay không
   if (!category) {
     return (
       <main className="min-h-screen bg-gray-50 px-6 py-16">
@@ -112,7 +112,7 @@ export default async function CategoryPage({ params }) {
       </main>
     );
   }
-
+// Lọc các dịch vụ thuộc danh mục được chọn
   const filteredJobs = sampleJobs.filter(
     (job) => job.category === slug
   );

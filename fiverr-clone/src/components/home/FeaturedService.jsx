@@ -1,4 +1,5 @@
 
+ // Danh sách dịch vụ mẫu hiển thị tại mục Featured Services.
 const featuredServices = [
   {
     id: 1,
@@ -52,6 +53,7 @@ export default function FeaturedService() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Hiển thị từng dịch vụ mẫu dưới dạng thẻ thông tin. */}
           {featuredServices.map((service) => (
             <article
               key={service.id}

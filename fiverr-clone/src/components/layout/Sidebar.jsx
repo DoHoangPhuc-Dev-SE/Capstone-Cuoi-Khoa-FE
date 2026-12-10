@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 
+// Danh sách các trang quản lý tài khoản người dùng.
 const menuItems = [
   {
     title: "My Profile",
